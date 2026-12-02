@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Every user has one folder: users/{uid} (gold) and the collections inside it:
+// heroes, missions, favorites. A user can read and write only their own folder.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

@@ -1,0 +1,365 @@
+/* ---- styles added for routing: navigation, new pages ---- */
+
+body { min-height: 100vh; }
+
+a { color: var(--gold); }
+a:hover { filter: brightness(1.12); }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+code {
+  font-size: 0.85em; padding: 1px 6px; border-radius: 4px;
+  background: rgba(201, 151, 59, 0.15); color: var(--parchment);
+}
+
+/* ---- navbar ---- */
+.board-title { color: inherit; text-decoration: none; }
+.board-title:hover { filter: none; }
+.nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-link {
+  padding: 7px 14px; border-radius: 100px; text-decoration: none;
+  color: var(--parchment-dim); font-weight: 500; font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+.nav-link:hover { color: var(--parchment); border-color: rgba(201, 151, 59, 0.4); }
+.nav-link.is-active { background: var(--gold); color: #1c1208; }
+
+/* ---- shared box (dark panel) ---- */
+.box {
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(201, 151, 59, 0.25);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.box h3 { font-size: 1.05rem; margin-bottom: 12px; color: var(--parchment); }
+
+/* ---- home ---- */
+.hero {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center;
+  margin-bottom: 32px;
+}
+.hero-text { display: flex; flex-direction: column; gap: 14px; }
+.hero-text h2 { font-size: 1.9rem; color: var(--parchment); }
+.hero-image { width: 100%; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+.feature {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--parchment); color: var(--ink); text-decoration: none;
+  border-radius: 8px; padding: 18px 20px; border-top: 4px solid var(--gold);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); transition: transform 0.15s;
+}
+.feature:hover { transform: translateY(-3px); filter: none; }
+.feature p { color: var(--ink-soft); font-size: 0.9rem; }
+
+/* ---- quest details ---- */
+.detail .facts a { color: var(--rust); }
+
+/* ---- dashboard ---- */
+.dash-filter { min-width: 200px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 14px; margin-bottom: 20px; }
+.stat {
+  background: var(--parchment); color: var(--ink); border-radius: 8px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.stat span { font-size: 0.78rem; color: var(--ink-soft); }
+.stat strong { font-family: var(--display); font-size: 1.45rem; }
+
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; align-items: start; }
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.88rem; margin-bottom: 4px; }
+.bar-label a { text-decoration: none; }
+.bar-label .stars-empty { color: rgba(243, 230, 200, 0.2); }
+.bar-track { height: 8px; border-radius: 100px; background: rgba(243, 230, 200, 0.12); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 100px; background: var(--gold); }
+
+.top-list { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; }
+.top-list li span { margin-left: 8px; color: var(--parchment-dim); }
+.dash-more { font-size: 0.88rem; font-weight: 600; }
+
+/* ---- about ---- */
+.about { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.about > .box { width: 100%; }
+.about-intro { display: flex; flex-direction: column; gap: 10px; }
+.about-intro h2 { font-size: 1.5rem; }
+.about-author { color: var(--gold); font-size: 0.9rem; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; width: 100%; }
+.check-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.routes-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.routes-table th, .routes-table td {
+  text-align: left; padding: 7px 4px; border-bottom: 1px solid rgba(201, 151, 59, 0.2);
+}
+.routes-table th { color: var(--parchment-dim); font-weight: 500; }
+
+/* ---- login ---- */
+.login-page { display: flex; justify-content: center; padding: 12px 0; }
+.login-card { width: 100%; max-width: 420px; text-align: center; }
+.login-card .field { text-align: left; }
+.login-card .board-emblem { font-size: 2.4rem; }
+.login-message {
+  padding: 10px 12px; border-radius: 6px; font-size: 0.88rem;
+  background: rgba(111, 140, 95, 0.2); color: var(--parchment);
+}
+
+/* ---- 404 ---- */
+.not-found { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 40px 0; }
+.not-found-code { font-family: var(--display); font-size: clamp(4rem, 15vw, 7rem); line-height: 1; color: var(--gold); }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { max-width: 440px; }
+}
+
+@media (max-width: 560px) {
+  .app { padding: 20px 16px 48px; }
+  .hero-text h2 { font-size: 1.5rem; }
+}
+
+/* ---- auth (task 6) ---- */
+.nav-button { background: none; font-family: inherit; cursor: pointer; }
+.auth-error {
+  padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; text-align: left;
+  background: rgba(184, 69, 47, 0.18); border: 1px solid var(--rust); color: #f0a08c;
+}
+.auth-divider {
+  display: flex; align-items: center; gap: 10px; color: var(--parchment-dim); font-size: 0.85rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ""; flex: 1; height: 1px; background: rgba(201, 151, 59, 0.3);
+}
+.auth-switch { font-size: 0.9rem; color: var(--parchment-dim); }
+
+.profile-page { display: flex; justify-content: center; }
+.profile-card { width: 100%; max-width: 620px; }
+.profile-card .uid { font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem; word-break: break-all; }
+
+/* ---- quests list: result count + page size ---- */
+.list-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.list-bar .result-count {
+  margin: 0;
+}
+.page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--parchment-dim);
+}
+.page-size select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(201, 151, 59, 0.5);
+  background: var(--wood-mid);
+  color: var(--parchment);
+  font: inherit;
+}
+
+/* ================= end-term: heroes, expeditions, favorites ================= */
+
+.section-title { margin: 28px 0 12px; font-size: 1.1rem; color: var(--parchment); }
+.toolbar.section-title { margin-bottom: 12px; }
+.toolbar.section-title h3 { font-size: 1.1rem; }
+
+/* buttons on parchment cards */
+.btn-ink { color: var(--ink); border-color: rgba(58, 42, 26, 0.35); }
+.btn-danger { background: var(--rust); color: #fff6ea; }
+
+/* small toggle buttons (class filter, result filter) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.toolbar .chips { margin-bottom: 0; }
+.chip {
+  padding: 6px 12px; border-radius: 100px; font-size: 0.82rem;
+  background: transparent; color: var(--parchment-dim); border: 1px solid rgba(201, 151, 59, 0.4);
+}
+.chip.is-active { background: var(--gold); color: #1c1208; border-color: var(--gold); }
+.chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* form helpers */
+.field-head { display: flex; align-items: baseline; gap: 6px; }
+.counter { margin-left: auto; font-size: 0.75rem; color: var(--parchment-dim); }
+.counter.is-over { color: #f0a08c; font-weight: 700; }
+.class-hint { font-size: 0.85rem; }
+.password-rules { list-style: none; margin: -6px 0 0; padding: 0; text-align: left; font-size: 0.82rem; color: var(--parchment-dim); }
+.password-rules li.is-ok { color: #a9cf96; }
+
+/* hero card */
+.hero-card .card-head p { margin-top: 2px; }
+.hero-card .badge { align-self: flex-start; }
+.hero-card.class-warrior { border-top-color: var(--rust); }
+.hero-card.class-mage { border-top-color: #6d5a9e; }
+.hero-card.class-ranger { border-top-color: var(--sage); }
+.hero-card.class-cleric { border-top-color: var(--gold); }
+.hero-bio { font-size: 0.88rem; color: var(--ink-soft); font-style: italic; overflow-wrap: anywhere; }
+.card .bar-track, .detail .bar-track, .side-panel .bar-track { background: rgba(58, 42, 26, 0.12); }
+.card .bar-fill, .detail .bar-fill { background: var(--gold); }
+
+.xp { display: flex; flex-direction: column; gap: 4px; }
+.xp-label { display: flex; justify-content: space-between; gap: 8px; font-size: 0.8rem; color: var(--ink-soft); }
+.xp-label strong { font-family: var(--display); font-size: 1.2rem; color: var(--ink); }
+
+/* quest details: expedition + favorites */
+.side-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; margin-top: 6px; }
+.side-panel {
+  display: flex; flex-direction: column; gap: 10px;
+  border: 1px solid rgba(58, 42, 26, 0.2); border-radius: 8px; padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.side-panel h3 { font-size: 1rem; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.side-panel .field, .favorite-list .field { color: var(--ink-soft); }
+.side-panel textarea, .favorite-list textarea { background: #fffaf0; border: 1px solid rgba(58, 42, 26, 0.25); }
+.side-panel .counter, .favorite-list .counter { color: var(--ink-soft); }
+.side-panel .field-error, .favorite-list .field-error { color: var(--rust); }
+.side-panel .form-actions, .favorite-list .form-actions { margin-top: 0; }
+
+.team-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.team-option {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(58, 42, 26, 0.2);
+}
+.team-option.is-checked { border-color: var(--gold); background: rgba(201, 151, 59, 0.18); }
+.team-option input { width: 18px; height: 18px; accent-color: var(--rust); }
+.team-name { font-weight: 600; }
+.team-option .quest-meta { margin-left: auto; white-space: nowrap; }
+.chance .bar-fill { background: var(--sage); }
+
+/* expeditions */
+.mission-card h3 { font-size: 1.02rem; }
+.mission-card h3 a { color: var(--ink); }
+.mission-card .bar-fill { background: var(--sage); transition: width 1s linear; }
+.mission-success { border-top-color: var(--sage); }
+.mission-failed { border-top-color: var(--rust); }
+.mission-badge-in-progress { background: rgba(111, 140, 95, 0.2); color: #3d5432; }
+.mission-badge-success { background: rgba(201, 151, 59, 0.25); color: #7a5a1c; }
+.mission-badge-failed { background: rgba(184, 69, 47, 0.15); color: var(--rust); }
+.mission-result { font-size: 0.85rem; font-weight: 600; }
+.status-empty { border-style: dashed; }
+
+.log-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.log-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.log-list .badge { flex-shrink: 0; }
+.log-card {
+  background: var(--parchment); color: var(--ink); border-radius: 8px; padding: 14px 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); margin-bottom: 10px;
+}
+.log-card a { color: var(--ink); }
+.detail .log-list a { color: var(--rust); }
+
+/* profile */
+.profile-page { flex-direction: column; align-items: stretch; }
+.profile-page .stats { width: 100%; }
+.profile-page .profile-card { max-width: none; margin-top: 0; }
+.profile-columns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.favorite-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.favorite-list h3 { font-size: 1rem; }
+.favorite-list h3 a { color: var(--ink); }
+.nav-gold { margin-left: 4px; font-size: 0.78rem; font-weight: 700; color: var(--gold); }
+.nav-link.is-active .nav-gold { color: #5a3d0c; }
+.guild-line { color: var(--parchment-dim); margin-bottom: 12px; }
+
+/* toasts */
+.toasts {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  list-style: none; margin: 0; padding: 0; width: min(360px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--parchment); color: var(--ink); border-radius: 8px; padding: 10px 12px;
+  border-left: 5px solid var(--sage); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  font-size: 0.88rem; animation: toast-in 0.2s ease-out;
+}
+.toast p { flex: 1; }
+.toast-error { border-left-color: var(--rust); }
+.toast-info { border-left-color: var(--gold); }
+.toast-icon {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: 0.8rem; background: var(--sage); color: #fff;
+}
+.toast-error .toast-icon { background: var(--rust); }
+.toast-info .toast-icon { background: var(--gold); }
+.toast-close { background: none; border: none; color: var(--ink-soft); padding: 0 2px; font-size: 0.9rem; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+  .mission-card .bar-fill { transition: none; }
+}
+
+@media (max-width: 760px) {
+  .profile-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .team-option { flex-wrap: wrap; }
+  .team-option .quest-meta { margin-left: 26px; width: 100%; }
+}
+
+/* hero states: ready / on an expedition / resting after one */
+.hero-badge-ready { background: rgba(111, 140, 95, 0.2); color: #3d5432; }
+.hero-badge-on-mission { background: rgba(201, 151, 59, 0.25); color: #7a5a1c; }
+.hero-badge-resting { background: rgba(109, 90, 158, 0.18); color: #4d3f75; }
+
+/* ================= animations ================= */
+
+/* experience bars fill smoothly after an expedition or training */
+.xp .bar-fill { transition: width 0.7s ease-out; }
+
+/* gold in the NavBar */
+.nav-gold { position: relative; display: inline-block; }
+.gold-value { display: inline-block; }
+.gold-value.is-changed { animation: gold-pop 0.5s ease-out; }
+.gold-float {
+  position: absolute; left: 50%; top: -4px; transform: translateX(-50%);
+  font-size: 0.8rem; font-weight: 800; white-space: nowrap; pointer-events: none;
+  animation: gold-fly 1.4s ease-out forwards;
+}
+.gold-float.is-plus { color: #e9c46a; }
+.gold-float.is-minus { color: #f0a08c; }
+@keyframes gold-pop { 40% { transform: scale(1.5); color: #ffe08a; } }
+@keyframes gold-fly { to { opacity: 0; transform: translate(-50%, -26px); } }
+
+/* hero avatars: marching on a mission, sleeping while resting */
+.hero-avatar { position: relative; }
+.hero-avatar.is-on-mission { animation: march 0.6s ease-in-out infinite alternate; }
+.hero-avatar.is-resting { filter: saturate(0.5); }
+.zzz {
+  position: absolute; right: -6px; top: -10px; font-size: 0.75rem; font-weight: 800; color: #6d5a9e;
+  animation: zzz 2s ease-in-out infinite;
+}
+.zzz span { font-size: 0.6rem; margin-left: 1px; }
+@keyframes march { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-3px) rotate(6deg); } }
+@keyframes zzz { 0% { opacity: 0; transform: translate(0, 4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -8px); } }
+
+/* the road of an expedition */
+.road { position: relative; padding-right: 34px; }
+.road-track { position: relative; padding-top: 22px; }
+.party {
+  position: absolute; top: 0; transform: translateX(-70%);
+  display: flex; gap: 1px; font-size: 1.05rem; transition: left 1s linear;
+}
+.party span { display: inline-block; animation: hop 0.5s ease-in-out infinite alternate; }
+.party.is-back span { animation: cheer 0.7s ease-in-out infinite; }
+.road-end { position: absolute; right: 0; bottom: -6px; font-size: 1.2rem; }
+@keyframes hop { to { transform: translateY(-4px); } }
+@keyframes cheer { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px) rotate(-8deg); } }
+
+/* a victory gets a trophy stamp */
+.mission-card { position: relative; }
+.mission-stamp { position: absolute; right: 14px; bottom: 10px; font-size: 1.6rem; animation: stamp 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes stamp { from { transform: scale(2.4) rotate(-20deg); opacity: 0; } }
+
+/* the "Collect results" button breathes when the team is back */
+.mission-card .card-bottom .btn:not(:disabled) { animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 50% { box-shadow: 0 0 0 6px rgba(201, 151, 59, 0.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-value.is-changed, .gold-float, .hero-avatar.is-on-mission, .zzz, .party span,
+  .mission-stamp, .mission-card .card-bottom .btn { animation: none; }
+  .party, .xp .bar-fill { transition: none; }
+}

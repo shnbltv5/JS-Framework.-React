@@ -9,7 +9,7 @@ The app is an installable PWA and works offline.
 **What makes it different:** a full game loop on top of CRUD —
 quest → team → chance → expedition → result → gold → training → stronger team → harder quests.
 
-- **Deployed app:** https://YOUR-PROJECT.vercel.app  ← _replace with the Vercel link_
+- **Deployed app:** https://guildmaster-aidana.vercel.app
 - **Repository:** https://github.com/shnbltv5/JS-Framework.-React (folder `endterm`)
 - **Author:** Aidana Shynbulatova — React course, Fall 2026
 

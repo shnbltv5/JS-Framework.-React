@@ -22,7 +22,7 @@ The app was made in a conversation with Claude. My first message (in Russian; on
 
 > Нам преподаватель сказала: «Create something fun in React». Например, одному парню она предложила сделать
 > что-то в стиле киберпанк в цветах Пикачу, а остальным — тоже придумать что-то необычное и весёлое.
-> Логику сайта тоже нужно придумать самим: любую, главное — весёлую. И ещё нужно сделать деплой.
+> Логику сайта тоже нужно придумать самим: любую, главное — весёлую. 
 > Давай сделаем! У меня особо нет идей, но я хочу выполнить это задание. Может, что-то про кошек — я люблю
 > кошек. Или что-то другое, но по-настоящему весёлое и визуально красивое. Давай сделаем!
 
@@ -37,7 +37,7 @@ English translation of the first message:
 > Our teacher told us: "Create something fun in React." For example, she suggested that one student make
 > something in a cyberpunk style with Pikachu colors, and asked the others to come up with something unusual
 > and fun too. We also have to invent the logic of the site ourselves: anything, as long as it is fun.
-> And it has to be deployed. Let's do it! I don't really have any ideas, but I want to complete this task.
+> Let's do it! I don't really have any ideas, but I want to complete this task.
 > Maybe something about cats — I love cats. Or something else, but really fun and visually beautiful. Let's do it!
 
 ## How to play

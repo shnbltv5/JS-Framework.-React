@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../firebase.js";
 import { logIn, logInWithGoogle, logOut, signUp } from "../services/authService.js";
@@ -22,7 +22,9 @@ export function AuthProvider({ children }) {
     return unsubscribe;
   }, []);
 
-  const value = { user, loading, signUp, logIn, logInWithGoogle, logOut };
+  // useMemo: the same object until user or loading changes, so components that use useAuth()
+  // are not re-rendered for nothing. The functions are imported, they never change.
+  const value = useMemo(() => ({ user, loading, signUp, logIn, logInWithGoogle, logOut }), [user, loading]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

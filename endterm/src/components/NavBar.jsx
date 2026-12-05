@@ -9,8 +9,8 @@ import GoldCounter from "./GoldCounter.jsx";
 const LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/quests", label: "Quests" },
-  { to: "/heroes", label: "Heroes" },
-  { to: "/expeditions", label: "Expeditions" },
+  { to: "/heroes", label: "Heroes", authOnly: true },
+  { to: "/expeditions", label: "Expeditions", authOnly: true },
   { to: "/bestiary", label: "Bestiary" },
   { to: "/dashboard", label: "Dashboard" },
   { to: "/about", label: "About" },
@@ -25,6 +25,8 @@ export default function NavBar() {
   const { user, loading, logOut } = useAuth();
   const isOnline = useOnlineStatus();
   const { pathname } = useLocation();
+  // Pages for logged-in users are not shown to a guest (they would only redirect to Login)
+  const visibleLinks = LINKS.filter((link) => !link.authOnly || (!loading && user));
   const gold = useSelector(selectGold);
   const goldLoaded = useSelector((state) => state.profile.status === "succeeded");
 
@@ -75,7 +77,7 @@ export default function NavBar() {
       </div>
 
       <nav id="main-nav" className={menuOpen ? "nav is-open" : "nav"} aria-label="Main">
-        {LINKS.map((link) => (
+        {visibleLinks.map((link) => (
           <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
             {link.label}
           </NavLink>
